@@ -108,7 +108,7 @@ def shell(slug, title, desc, body, ld="", article=True):
 {ld}</head><body>
 <header class="top"><div class="w"><a class="brand" href="./">{LOGO}<span>{NAME}</span></a><a class="buy" href="{BUY}">Buy $9</a></div></header>
 {inner}
-<footer><div class="w"><p>{NAME} &middot; <a href="privacy.html">Privacy</a> &middot; Not tax advice. Payments are handled by Polar as merchant of record. Made with AI help (Claude).</p></div></footer>
+<footer><div class="w"><p>More spreadsheet templates: <a href="https://sheets.macappkit.com/">project, rental property, wedding and trip planners</a>.</p><p>{NAME} &middot; <a href="privacy.html">Privacy</a> &middot; Not tax advice. Payments are handled by Polar as merchant of record. Made with AI help (Claude).</p></div></footer>
 <script>if(new URLSearchParams(location.search).get("thanks")){{var b=document.createElement("div");b.setAttribute("role","status");b.style.cssText="position:sticky;top:0;z-index:30;background:#2f6b3a;color:#fff;padding:14px 18px;font:600 16px/1.4 system-ui,sans-serif;text-align:center";b.textContent="Thank you! Your download link is in the Polar receipt email (check spam too). Open READ-ME-FIRST.pdf first.";document.body.prepend(b)}}</script>
 </body></html>
 """
