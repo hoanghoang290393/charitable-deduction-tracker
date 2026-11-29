@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://hoanghoang290393.github.io/charitable-deduction-tracker/sitemap.xml
+Sitemap: https://charitable.macappkit.com/sitemap.xml

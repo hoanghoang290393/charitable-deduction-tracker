@@ -1,7 +1,7 @@
 """Sales page + guide pages for the Charitable Deduction Tracker 2026. BASE = public address (one place)."""
 import html, json, os
 
-BASE = os.environ.get("BASE", "https://hoanghoang290393.github.io/charitable-deduction-tracker/")
+BASE = os.environ.get("BASE", "https://charitable.macappkit.com/")
 BUY = "https://buy.polar.sh/polar_cl_MJFOkvccYfIeYwRVFOy2NAkbJlnjPQdCuufIR2kEMRq"
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
 NAME = "Charitable Deduction Tracker 2026"
