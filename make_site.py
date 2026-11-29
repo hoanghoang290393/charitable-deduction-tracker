@@ -102,7 +102,7 @@ def shell(slug, title, desc, body, ld="", article=True):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}"><link rel="stylesheet" href="style.css">
+<link rel="canonical" href="{url}"><link rel="icon" href="favicon.ico" sizes="any"><link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 {ld}</head><body>
@@ -259,6 +259,20 @@ def guide_receipts():
                  "What to keep for each charitable gift: bank records, $250+ written acknowledgments, Form 8283 over $500, appraisals over $5,000. Plain-English table from IRS Topic 506.", body, faq_ld(faq))
 
 
+def clean_urls():
+    """Cloudflare serves /name for name.html and 307-redirects the .html form,
+    so links, canonical, og:url and the sitemap all use the clean address."""
+    import re
+    for f in os.listdir(DOCS):
+        if f.endswith((".html", ".xml")):
+            p = os.path.join(DOCS, f)
+            s = open(p).read()
+            t = re.sub(r"(%s[a-z0-9-]+)\.html\b" % re.escape(BASE), r"\1", s)
+            t = re.sub(r'(href="[a-z0-9-]+)\.html(?=[#"?])', r"\1", t)
+            if t != s:
+                open(p, "w").write(t)
+
+
 def main():
     os.makedirs(DOCS, exist_ok=True)
     open(os.path.join(DOCS, "style.css"), "w").write(CSS)
@@ -271,6 +285,7 @@ def main():
     urls = ["", "privacy.html"] + [s for s, _ in GUIDES]
     open(os.path.join(DOCS, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "</urlset>\n")
+    clean_urls()
     print("site ok")
 
 
